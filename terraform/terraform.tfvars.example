@@ -1,0 +1,10 @@
+project_id = "your-gcp-project-id"
+app_id     = "123456"
+
+# Optional overrides:
+# region                     = "us-central1"
+# function_name              = "probot-webhook"
+# private_key_secret_id      = "probot-private-key"
+# webhook_secret_id          = "probot-webhook-secret"
+# private_key_secret_version = "1"
+# webhook_secret_version     = "1"
