@@ -19,10 +19,9 @@ data "archive_file" "function" {
   type        = "zip"
   output_path = "${path.module}/function-source.zip"
 
-  # GCF defaults to index.js when package.json has no main field.
   source {
     content  = file("${path.module}/../function.js")
-    filename = "index.js"
+    filename = "function.js"
   }
   source {
     content  = file("${path.module}/../app.js")

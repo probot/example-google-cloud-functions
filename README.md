@@ -24,7 +24,7 @@ The app is continuously deployed to Google Cloud using the [`setup-gcloud` GitHu
 
 ### Terraform
 
-As an alternative, [`terraform/`](terraform/) deploys an HTTP-triggered second-generation function using Node.js 22, dedicated build/runtime service accounts, and Secret Manager credentials. It packages only the required application files, exposing `function.js` as `index.js` in the archive and invoking `probotApp`. Source changes trigger a new deployment.
+As an alternative, [`terraform/`](terraform/) deploys an HTTP-triggered second-generation function using Node.js 22, dedicated build/runtime service accounts, and Secret Manager credentials. It packages only the required application files, using the `function.js` entry point from `package.json` and invoking `probotApp`. Source changes trigger a new deployment.
 
 Prerequisites:
 
