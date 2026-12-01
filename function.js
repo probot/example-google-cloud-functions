@@ -1,4 +1,4 @@
-const { createNodeMiddleware, createProbot } = require("probot");
-const app = require("./app");
+import { createCloudFunction, createProbot } from "@probot/adapter-google-cloud-functions";
+import app from "./app.js";
 
-exports.probotApp = createNodeMiddleware(app, { probot: createProbot(), webhooksPath: "/" });
+export const probotApp = createCloudFunction(app, { probot: createProbot() });
