@@ -81,6 +81,17 @@ resource "google_secret_manager_secret_iam_member" "runtime" {
   member    = "serviceAccount:${google_service_account.runtime.email}"
 }
 
+# IAM grants are eventually consistent; without this delay the first build can
+# fail because the build account cannot yet read the staged source.
+resource "time_sleep" "iam_propagation" {
+  create_duration = "60s"
+
+  triggers = {
+    build_member   = google_project_iam_member.build.id
+    runtime_member = join(",", sort([for m in google_secret_manager_secret_iam_member.runtime : m.id]))
+  }
+}
+
 resource "google_cloudfunctions2_function" "webhook" {
   name     = var.function_name
   location = var.region
@@ -126,10 +137,7 @@ resource "google_cloudfunctions2_function" "webhook" {
     }
   }
 
-  depends_on = [
-    google_project_iam_member.build,
-    google_secret_manager_secret_iam_member.runtime,
-  ]
+  depends_on = [time_sleep.iam_propagation]
 }
 
 resource "google_cloud_run_service_iam_member" "webhook" {
