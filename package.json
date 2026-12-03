@@ -13,7 +13,7 @@
   "license": "ISC",
   "repository": "github:probot/example-google-cloud-functions",
   "dependencies": {
-    "@google-cloud/functions-framework": "^3.5.1",
+    "@google-cloud/functions-framework": "^5.0.0",
     "@probot/adapter-google-cloud-functions": "3.0.0"
   },
   "devDependencies": {
