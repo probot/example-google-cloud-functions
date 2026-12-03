@@ -1,2 +1,13 @@
 .env
+.envrc
 node_modules
+
+# Terraform local state, credentials, and build artifacts
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+*.tfvars
+*.tfvars.json
+!*.tfvars.example
+terraform/function-source.zip
