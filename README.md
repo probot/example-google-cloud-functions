@@ -28,7 +28,7 @@ The function accepts signed GitHub webhook requests at `http://localhost:8080/`.
 
 ## Deployment
 
-The app is continuously deployed to Google Cloud Functions on Node.js 22 using the [`setup-gcloud` GitHub Action](https://github.com/google-github-actions/setup-gcloud). The `probotApp` entry point uses `@probot/adapter-google-cloud-functions`, which brings in Probot 14 as a peer dependency. See [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml) for the deployment workflow.
+The app is continuously deployed to Google Cloud Functions on Node.js 22 using the [`auth`](https://github.com/google-github-actions/auth) and [`setup-gcloud`](https://github.com/google-github-actions/setup-gcloud) GitHub Actions. Deployments run one at a time to avoid overlapping function updates. The `probotApp` entry point uses `@probot/adapter-google-cloud-functions`, which brings in Probot 14 as a peer dependency. See [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml) for the deployment workflow.
 
 ### Terraform
 

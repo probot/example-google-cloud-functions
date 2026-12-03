@@ -5,19 +5,27 @@ on:
       - main
   workflow_dispatch: {}
 
+# Google Cloud rejects a deploy while another operation on the function is running.
+concurrency:
+  group: deploy-gcf
+  cancel-in-progress: false
+
 jobs:
   deploy:
     name: deploy-gcf
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
+      - name: Authenticate to Google Cloud
+        uses: google-github-actions/auth@v3
+        with:
+          # probot/example-google-cloud-function credentials provided by @bcoe
+          credentials_json: ${{ secrets.SERVICE_ACCOUNT_KEY }}
+          project_id: ${{ secrets.PROJECT_ID }}
       - name: Set up Cloud SDK
         uses: google-github-actions/setup-gcloud@v3
         with:
-          # probot/example-google-cloud-function credentials provided by @bcoe
           project_id: ${{ secrets.PROJECT_ID }}
-          service_account_key: ${{ secrets.SERVICE_ACCOUNT_KEY }}
-          export_default_credentials: true
       - name: Deploy to GCF
         run: |
           gcloud functions deploy example-google-cloud-function \
