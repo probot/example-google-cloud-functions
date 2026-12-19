@@ -5,7 +5,7 @@ version: 'v0.0.3'
 workflows:
     '.github/workflows/deploy.yml':
         - 'actions/checkout@v7.0.1'
-        - 'google-github-actions/auth@v3.0.0'
+        - 'google-github-actions/auth@v3.1.0'
         - 'google-github-actions/setup-gcloud@v3.0.1'
     '.github/workflows/release.yml':
         - 'actions/checkout@v7.0.1'
@@ -24,9 +24,9 @@ dependencies:
         commit: 'sha1-8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce'
         owner_id: 44036562
         repo_id: 189476904
-    'google-github-actions/auth@v3.0.0':
-        ref: 'v3.0.0'
-        commit: 'sha1-7c6bc770dae815cd3e89ee6cdf493a5fab2cc093'
+    'google-github-actions/auth@v3.1.0':
+        ref: 'v3.1.0'
+        commit: 'sha1-9f7340860df7cdfaba9f643d21e26ff0024a5e77'
         owner_id: 71461757
         repo_id: 407242578
     'google-github-actions/setup-gcloud@v3.0.1':
